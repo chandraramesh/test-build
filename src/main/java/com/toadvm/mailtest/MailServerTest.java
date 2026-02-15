@@ -303,7 +303,7 @@ public class MailServerTest {
             HttpsURLConnection.setDefaultSSLSocketFactory(ctx.getSocketFactory());
             HttpsURLConnection.setDefaultHostnameVerifier((h, s) -> true);
 
-            URL url = new URL(urlStr);
+            URL url = URI.create(urlStr).toURL();
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
             conn.setConnectTimeout(TIMEOUT_MS);
             conn.setReadTimeout(TIMEOUT_MS);
@@ -414,7 +414,7 @@ public class MailServerTest {
     }
 
     static String padRight(String s, int n) {
-        return String.format("%-" + n + "s", s);
+        return ("%-" + n + "s").formatted(s);
     }
 
     static void parseArgs(String[] args) {
